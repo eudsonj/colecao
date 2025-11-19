@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coleção Luxo — Livros & Cartas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-soft: #0b0b0b;
+      --text: #f4f1e8; /* branco perolado */
+      --gold: #d4af37; /* dourado rico */
+      --gold-2: #ffcc4d; /* dourado claro para brilho */
+      --accent: #222;
+      --card-bg: #0f0f0f;
+      --border: rgba(212,175,55,0.4);
+      --shadow: 0 0 24px rgba(212,175,55,0.2);
+    }
+
+    /* Tema Stranger Things */
+    .theme-stranger {
+      --text: #f4f1e8;
+      --gold: #b1060f; /* vermelho neon */
+      --gold-2: #ff2a36;
+      --border: rgba(255,42,54,0.4);
+      --shadow: 0 0 24px rgba(255,42,54,0.2);
+      --card-bg: #0b0b0f;
+    }
+
+    /* Tema The Flash (preto e dourado com raio) */
+    .theme-flash {
+      --text: #f4f1e8;
+      --gold: #ffc107;
+      --gold-2: #ffe082;
+      --border: rgba(255,193,7,0.5);
+      --shadow: 0 0 24px rgba(255,193,7,0.25);
+      --card-bg: #0a0a0a;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1000px 300px at 100% -100%, rgba(212,175,55,0.15), transparent),
+        linear-gradient(180deg, var(--bg), var(--bg-soft));
+      color: var(--text);
+      font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      transition: background 0.5s ease, color 0.4s ease;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.85), rgba(20,20,20,0.85));
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      font-size: 1.25rem;
+    }
+
+    .brand .mark {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: conic-gradient(from 180deg, var(--gold), var(--gold-2), var(--gold));
+      box-shadow: 0 0 18px rgba(212,175,55,0.45);
+      border: 1px solid var(--gold);
+    }
+
+    /* Search */
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      width: min(42vw, 380px);
+      font-size: 0.95rem;
+    }
+    .icon-btn {
+      display: grid;
+      place-items: center;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #0b0b0b;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 10px rgba(212,175,55,0.35);
+    }
+    .icon-btn:hover { transform: translateY(-1px); box-shadow: 0 0 18px rgba(212,175,55,0.5); }
+
+    /* Gear */
+    .gear {
+      cursor: pointer;
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      background: rgba(255,255,255,0.03);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .gear:hover { transform: rotate(8deg); box-shadow: var(--shadow); border-color: var(--gold); }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, var(--card-bg), #0a0a0a);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      letter-spacing: 0.4px;
+    }
+    .hero-sub {
+      color: #cfc9b8;
+      margin-top: 8px;
+      font-size: 0.96rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #0b0b0b;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 12px rgba(212,175,55,0.35);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(212,175,55,0.5); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--gold-2);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .btn.ghost:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, var(--card-bg), #0c0c0c);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-height: 160px;
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 14px;
+      pointer-events: none;
+      background: linear-gradient(120deg, transparent 30%, rgba(212,175,55,0.15));
+    }
+    .card h4 {
+      font-family: 'Cinzel', serif;
+      margin: 4px 0 6px 0;
+      color: var(--gold-2);
+      font-size: 1.05rem;
+    }
+    .card p { color: #d8d4c7; font-size: 0.92rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #0b0b0b;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 10px rgba(212,175,55,0.35);
+    }
+
+    /* Panel Config */
+    .config-panel {
+      position: fixed;
+      top: 70px; right: 18px;
+      width: 280px;
+      background: linear-gradient(180deg, var(--card-bg), #0b0b0b);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 1200;
+    }
+    .config-panel h3 {
+      margin: 0 0 10px 0;
+      font-family: 'Cinzel', serif;
+    }
+    .config-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Modal Login/Cadastro */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(3px);
+      display: none;
+      place-items: center;
+      z-index: 1300;
+    }
+    .modal {
+      width: min(92vw, 420px);
+      background: linear-gradient(180deg, var(--card-bg), #0b0b0b);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .modal h3 {
+      font-family: 'Cinzel', serif;
+      margin: 0 0 10px 0;
+    }
+    .form {
+      display: grid;
+      gap: 10px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label { font-size: 0.85rem; color: #cfc9b8; }
+    .input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0a0a0a;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .modal-actions {
+      display: flex; gap: 10px; justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    /* Add Item section */
+    .actions-bar {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 24px;
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      color: #cfc9b8;
+      text-align: center;
+    }
+
+    /* Flash theme accent (decor) */
+    .theme-flash .container::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      width: 160px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      filter: drop-shadow(0 0 8px var(--gold));
+      transform: translate(40px, -12px) skewX(-12deg);
+    }
+
+    /* Small helpers */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .space { flex: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="mark" aria-hidden="true"></div>
+      <div>Coleção Luxo — Livros & Cartas</div>
+    </div>
+
+    <div class="search">
+      <input id="searchInput" type="text" placeholder="Buscar livros ou cartas..." aria-label="Buscar"/>
+      <button class="icon-btn" id="searchBtn" title="Buscar">🔍</button>
+    </div>
+
+    <div class="gear" id="gearBtn" title="Configurações">⚙️</div>
+  </header>
+
+  <div class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div class="hero-title">Sua coleção exclusiva</div>
+        <div class="hero-sub">Cadastre, pesquise e organize itens temáticos de Stranger Things e The Flash, com um visual milionário em preto e dourado.</div>
+        <div class="actions-bar">
+          <button class="btn" id="openLogin">Entrar / Cadastrar</button>
+          <button class="btn ghost" id="addItemOpen">Adicionar Livro ou Carta</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="flex" style="align-items:center; gap:10px;">
+          <span class="badge">Temas</span>
+          <div class="space"></div>
+        </div>
+        <p style="margin-top:10px;">Alterne o estilo para combinar com seu humor: neon misterioso de Hawkins ou energia veloz do Velocista Escarlate.</p>
+        <div class="actions-bar">
+          <button class="btn" id="themeStranger">Stranger Things</button>
+          <button class="btn" id="themeFlash">The Flash</button>
+          <button class="btn ghost" id="themeDefault">Preto & Dourado</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="flex" style="align-items:center; gap:10px; margin-bottom:8px;">
+        <h3 style="margin:0; font-family:'Cinzel',serif;">Itens da coleção</h3>
+        <span class="badge" id="countBadge">0 itens</span>
+      </div>
+
+      <div class="grid" id="itemsGrid">
+        <!-- Cards gerados via JS -->
+      </div>
+    </section>
+  </div>
+
+  <!-- Painel de Configurações -->
+  <div class="config-panel" id="configPanel">
+    <h3>Configurações</h3>
+    <div class="config-actions">
+      <button class="btn" id="cfgThemeStranger">Tema Stranger Things</button>
+      <button class="btn" id="cfgThemeFlash">Tema The Flash</button>
+      <button class="btn ghost" id="cfgThemeDefault">Voltar ao Preto & Dourado</button>
+    </div>
+    <hr style="border: none; border-top:1px solid var(--border); margin:12px 0;">
+    <div class="config-actions">
+      <button class="btn ghost" id="clearAll">Limpar coleção</button>
+    </div>
+  </div>
+
+  <!-- Modal Login/Cadastro -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <h3 id="loginTitle">Entrar / Cadastrar</h3>
+      <div class="form">
+        <div class="field">
+          <label for="userEmail">E-mail</label>
+          <input class="input" id="userEmail" type="email" placeholder="seu@email.com"/>
+        </div>
+        <div class="field">
+          <label for="userPass">Senha</label>
+          <input class="input" id="userPass" type="password" placeholder="••••••••"/>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn ghost" id="loginCancel">Cancelar</button>
+        <button class="btn" id="loginSubmit">Entrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Adicionar Item -->
+  <div class="modal-backdrop" id="addItemModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addItemTitle">
+      <h3 id="addItemTitle">Adicionar Livro ou Carta</h3>
+      <div class="form">
+        <div class="field">
+          <label for="itemType">Tipo</label>
+         
+              <textarea id="itemDesc" class="input" rows="3" placeholder="tipo"></textarea>
+          </select>
+        </div>
+        <div class="field">
+          <label for="itemTheme">Tema</label>
+          <textarea id="itemDesc" class="input" rows="3" placeholder="tema"></textarea>
+          </select>
+        </div>
+        <div class="field">
+          <label for="itemTitle">Título</label>
+          <input id="itemTitle" class="input" type="text" placeholder="Ex.: Diário de Hawkins / Carta do Flash"/>
+        </div>
+        <div class="field">
+          <label for="itemDesc">Descrição</label>
+          <textarea id="itemDesc" class="input" rows="3" placeholder="Detalhes do item, edição, observações..."></textarea>
+        </div>
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Upload de Imagem</title>
+        </head>
+        <body>
+          <h2>Selecione uma imagem:</h2>
+          
+          <!-- Campo para o cliente escolher a imagem -->
+          <input type="file" id="imagemInput" accept="image/*">
+          
+          <!-- Onde a imagem escolhida será exibida -->
+          <div>
+            <img id="preview" src="" alt="Pré-visualização" style="max-width:300px; margin-top:10px;">
+          </div>
+        
+          <script>
+            // Mostrar a imagem escolhida na tela
+            document.getElementById("imagemInput").addEventListener("change", function(event) {
+              const file = event.target.files[0];
+              if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                  document.getElementById("preview").src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+              }
+            });
+          </script>
+        </body>
+        <div class="modal-actions">
+          <button class="btn ghost" id="addItemCancel">Cancelar</button>
+          <button class="btn" id="addItemSave">Salvar</button>
+        </div>
+      </div>
+    </div>
+
+  <footer>
+    Coleção Luxo • Feito para brilhar em preto & dourado • 
+  </footer>
+
+  <script>
+    // Estado simples em memória (pode ser substituído por backend/db)
+    const state = {
+      items: [],
+      theme: 'default', // default | stranger | flash
+      user: null
+    };
+
+    // Utilidades
+    const qs = (sel) => document.querySelector(sel);
+    const qsa = (sel) => Array.from(document.querySelectorAll(sel));
+
+    // Elementos
+    const itemsGrid = qs('#itemsGrid');
+    const countBadge = qs('#countBadge');
+    const searchInput = qs('#searchInput');
+    const searchBtn = qs('#searchBtn');
+    const gearBtn = qs('#gearBtn');
+    const configPanel = qs('#configPanel');
+
+    const openLoginBtn = qs('#openLogin');
+    const loginModal = qs('#loginModal');
+    const loginCancel = qs('#loginCancel');
+    const loginSubmit = qs('#loginSubmit');
+    const userEmail = qs('#userEmail');
+    const userPass = qs('#userPass');
+
+    const addItemOpen = qs('#addItemOpen');
+    const addItemModal = qs('#addItemModal');
+    const addItemCancel = qs('#addItemCancel');
+    const addItemSave = qs('#addItemSave');
+    const itemType = qs('#itemType');
+    const itemTheme = qs('#itemTheme');
+    const itemTitle = qs('#itemTitle');
+    const itemDesc = qs('#itemDesc');
+
+    const themeDefaultBtn = qs('#themeDefault');
+    const themeStrangerBtn = qs('#themeStranger');
+    const themeFlashBtn = qs('#themeFlash');
+    const cfgThemeDefault = qs('#cfgThemeDefault');
+    const cfgThemeStranger = qs('#cfgThemeStranger');
+    const cfgThemeFlash = qs('#cfgThemeFlash');
+
+    const clearAllBtn = qs('#clearAll');
+
+    // Renderização
+    function renderItems(list = state.items) {
+      itemsGrid.innerHTML = '';
+      list.forEach((it, idx) => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h4>${escapeHtml(it.title)}</h4>
+            <span class="badge">${escapeHtml(it.type)} • ${escapeHtml(it.theme)}</span>
+          </div>
+          <p>${escapeHtml(it.desc || '')}</p>
+          <div class="actions-bar" style="margin-top:10px;">
+            <button class="btn ghost" data-idx="${idx}" data-act="remove">Remover</button>
+          </div>
+        `;
+        itemsGrid.appendChild(el);
+      });
+      countBadge.textContent = `${list.length} ${list.length === 1 ? 'item' : 'itens'}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Tema
+    function applyTheme(mode) {
+      state.theme = mode;
+      document.body.classList.remove('theme-stranger', 'theme-flash');
+      if (mode === 'stranger') document.body.classList.add('theme-stranger');
+      if (mode === 'flash') document.body.classList.add('theme-flash');
+    }
+
+    // Config panel
+    function toggleConfig() {
+      configPanel.style.display = (configPanel.style.display === 'block') ? 'none' : 'block';
+    }
+
+    // Busca
+    function doSearch() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      if (!q) { renderItems(); return; }
+      const filtered = state.items.filter(it =>
+        it.title.toLowerCase().includes(q) ||
+        (it.desc || '').toLowerCase().includes(q) ||
+        it.type.toLowerCase().includes(q) ||
+        it.theme.toLowerCase().includes(q)
+      );
+      renderItems(filtered);
+    }
+
+    // Login (mock)
+    function openModal(el) { el.style.display = 'grid'; }
+    function closeModal(el) { el.style.display = 'none'; }
+
+    // Eventos
+    gearBtn.addEventListener('click', toggleConfig);
+
+    searchBtn.addEventListener('click', doSearch);
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') doSearch();
+    });
+
+    // Login
+    openLoginBtn.addEventListener('click', () => openModal(loginModal));
+    loginCancel.addEventListener('click', () => closeModal(loginModal));
+    loginSubmit.addEventListener('click', () => {
+      const email = (userEmail.value || '').trim();
+      const pass = (userPass.value || '').trim();
+      if (!email || !pass) {
+        alert('Preencha e-mail e senha.');
+        return;
+      }
+      state.user = { email };
+      closeModal(loginModal);
+      alert(`Bem-vindo, ${email.split('@')[0]}!`);
+    });
+
+    // Adicionar item
+    addItemOpen.addEventListener('click', () => openModal(addItemModal));
+    addItemCancel.addEventListener('click', () => closeModal(addItemModal));
+    addItemSave.addEventListener('click', () => {
+      const title = (itemTitle.value || '').trim();
+      const type = itemType.value;
+      const theme = itemTheme.value;
+      const desc = (itemDesc.value || '').trim();
+
+      if (!title) { alert('Informe um título.'); return; }
+
+      // Garantir apenas temas Stranger Things e The Flash
+      const themeValid = ['Stranger Things', 'The Flash'].includes(theme);
+      if (!themeValid) { alert('Tema inválido.'); return; }
+
+      state.items.push({ title, type, theme, desc });
+      renderItems();
+      closeModal(addItemModal);
+
+      // limpar campos
+      itemTitle.value = '';
+      itemDesc.value = '';
+    });
+
+    // Remover item (delegação)
+    itemsGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const act = btn.dataset.act;
+      const idx = parseInt(btn.dataset.idx, 10);
+      if (act === 'remove' && Number.isInteger(idx)) {
+        state.items.splice(idx, 1);
+        renderItems();
+      }
+    });
+
+    // Temas
+    themeDefaultBtn.addEventListener('click', () => applyTheme('default'));
+    themeStrangerBtn.addEventListener('click', () => applyTheme('stranger'));
+    themeFlashBtn.addEventListener('click', () => applyTheme('flash'));
+    cfgThemeDefault.addEventListener('click', () => applyTheme('default'));
+    cfgThemeStranger.addEventListener('click', () => applyTheme('stranger'));
+    cfgThemeFlash.addEventListener('click', () => applyTheme('flash'));
+
+    // Limpar coleção
+    clearAllBtn.addEventListener('click', () => {
+      if (confirm('Tem certeza que deseja limpar toda a coleção?')) {
+        state.items = [];
+        renderItems();
+      }
+    });
+
+    // Fechar painéis ao clicar fora
+    document.addEventListener('click', (e) => {
+      const withinPanel = e.target.closest('#configPanel');
+      const clickedGear = e.target.closest('#gearBtn');
+      if (!withinPanel && !clickedGear) {
+        configPanel.style.display = 'none';
+      }
+    });
+
+    // Inicial
+    renderItems();
+
+    // Demo: alguns itens iniciais
+    state.items = [
+      { title: 'Diário de Hawkins', type: 'Livro', theme: 'Stranger Things', desc: 'Anotações misteriosas sobre o Mundo Invertido.' },
+      { title: 'Carta do Velocista', type: 'Carta', theme: 'The Flash', desc: 'Mensagem deixada após um salto temporal.' },
+      { title: 'Arquivo do Laboratório', type: 'Livro', theme: 'Stranger Things', desc: 'Documentos confidenciais do Dr. Brenner.' },
+    ];
+    renderItems();
+  </script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coleção Luxo — Livros & Cartas</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Cinzel:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #000000;
+      --bg-soft: #0b0b0b;
+      --text: #f4f1e8; /* branco perolado */
+      --gold: #d4af37; /* dourado rico */
+      --gold-2: #ffcc4d; /* dourado claro para brilho */
+      --accent: #222;
+      --card-bg: #0f0f0f;
+      --border: rgba(212,175,55,0.4);
+      --shadow: 0 0 24px rgba(212,175,55,0.2);
+    }
+
+    /* Tema Stranger Things */
+    .theme-stranger {
+      --text: #f4f1e8;
+      --gold: #b1060f; /* vermelho neon */
+      --gold-2: #ff2a36;
+      --border: rgba(255,42,54,0.4);
+      --shadow: 0 0 24px rgba(255,42,54,0.2);
+      --card-bg: #0b0b0f;
+    }
+
+    /* Tema The Flash (preto e dourado com raio) */
+    .theme-flash {
+      --text: #f4f1e8;
+      --gold: #ffc107;
+      --gold-2: #ffe082;
+      --border: rgba(255,193,7,0.5);
+      --shadow: 0 0 24px rgba(255,193,7,0.25);
+      --card-bg: #0a0a0a;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1000px 300px at 100% -100%, rgba(212,175,55,0.15), transparent),
+        linear-gradient(180deg, var(--bg), var(--bg-soft));
+      color: var(--text);
+      font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      transition: background 0.5s ease, color 0.4s ease;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: linear-gradient(90deg, rgba(0,0,0,0.85), rgba(20,20,20,0.85));
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(6px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      font-size: 1.25rem;
+    }
+
+    .brand .mark {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      background: conic-gradient(from 180deg, var(--gold), var(--gold-2), var(--gold));
+      box-shadow: 0 0 18px rgba(212,175,55,0.45);
+      border: 1px solid var(--gold);
+    }
+
+    /* Search */
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+    .search input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      width: min(42vw, 380px);
+      font-size: 0.95rem;
+    }
+    .icon-btn {
+      display: grid;
+      place-items: center;
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #0b0b0b;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 0 10px rgba(212,175,55,0.35);
+    }
+    .icon-btn:hover { transform: translateY(-1px); box-shadow: 0 0 18px rgba(212,175,55,0.5); }
+
+    /* Gear */
+    .gear {
+      cursor: pointer;
+      width: 40px; height: 40px;
+      border-radius: 12px;
+      display: grid; place-items: center;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      background: rgba(255,255,255,0.03);
+      transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .gear:hover { transform: rotate(8deg); box-shadow: var(--shadow); border-color: var(--gold); }
+
+    /* Container */
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 18px;
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-bottom: 18px;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, var(--card-bg), #0a0a0a);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      letter-spacing: 0.4px;
+    }
+    .hero-sub {
+      color: #cfc9b8;
+      margin-top: 8px;
+      font-size: 0.96rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #0b0b0b;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 12px rgba(212,175,55,0.35);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 0 22px rgba(212,175,55,0.5); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--gold-2);
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .btn.ghost:hover { border-color: var(--gold); box-shadow: var(--shadow); }
+
+    /* Cards grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+    .card {
+      position: relative;
+      background: linear-gradient(180deg, var(--card-bg), #0c0c0c);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-height: 160px;
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 14px;
+      pointer-events: none;
+      background: linear-gradient(120deg, transparent 30%, rgba(212,175,55,0.15));
+    }
+    .card h4 {
+      font-family: 'Cinzel', serif;
+      margin: 4px 0 6px 0;
+      color: var(--gold-2);
+      font-size: 1.05rem;
+    }
+    .card p { color: #d8d4c7; font-size: 0.92rem; }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #0b0b0b;
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 10px rgba(212,175,55,0.35);
+    }
+
+    /* Panel Config */
+    .config-panel {
+      position: fixed;
+      top: 70px; right: 18px;
+      width: 280px;
+      background: linear-gradient(180deg, var(--card-bg), #0b0b0b);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 1200;
+    }
+    .config-panel h3 {
+      margin: 0 0 10px 0;
+      font-family: 'Cinzel', serif;
+    }
+    .config-actions {
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Modal Login/Cadastro */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(3px);
+      display: none;
+      place-items: center;
+      z-index: 1300;
+    }
+    .modal {
+      width: min(92vw, 420px);
+      background: linear-gradient(180deg, var(--card-bg), #0b0b0b);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .modal h3 {
+      font-family: 'Cinzel', serif;
+      margin: 0 0 10px 0;
+    }
+    .form {
+      display: grid;
+      gap: 10px;
+    }
+    .field {
+      display: grid;
+      gap: 6px;
+    }
+    .field label { font-size: 0.85rem; color: #cfc9b8; }
+    .input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0a0a0a;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input:focus, textarea:focus, select:focus {
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .modal-actions {
+      display: flex; gap: 10px; justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    /* Add Item section */
+    .actions-bar {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 24px;
+      padding: 18px;
+      border-top: 1px solid var(--border);
+      color: #cfc9b8;
+      text-align: center;
+    }
+
+    /* Flash theme accent (decor) */
+    .theme-flash .container::before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      width: 160px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      filter: drop-shadow(0 0 8px var(--gold));
+      transform: translate(40px, -12px) skewX(-12deg);
+    }
+
+    /* Small helpers */
+    .hidden { display: none !important; }
+    .flex { display: flex; }
+    .space { flex: 1; }
+
+    #preview{
+
+      width: 100px;
+  
+      height: 100px;
+      
+    }
+  </style>
+</head>
